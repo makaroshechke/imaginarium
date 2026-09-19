@@ -72,35 +72,31 @@ func get_card_owner_id(card_id: int) -> int:
 
 
 func prepare_for_voting() -> void:
-	# Перемешиваем выложенные карты, чтобы не было понятно, кто какую положил
+	# Перемешиваем выложенные карты
 	played_cards.shuffle()
 	votes.clear()
 	
-	# Голосование ВСЕГДА начинается с первого игрока в списке (индекс 0)
+	# Теперь ВСЕ начинают голосование с первого игрока (индекс 0)
 	current_player_index = 0
-	
-	# Если самый первый игрок (индекс 0) — Ведущий, то переходим к следующему
-	if current_player_index == current_leader_index:
-		current_player_index += 1
 
 
-# Полноценный подсчёт очков по классическим правилам Имаджинариума/Диксита
 func calculate_round_scores() -> void:
 	last_round_score_changes.clear()
 	for p in players:
 		last_round_score_changes[p["id"]] = 0
 
 	var leader_id = players[current_leader_index]["id"]
-	var total_voters = players.size() - 1 # Ведущий не голосует
+	# Голосуют ВСЕ игроки, включая Ведущего, но отгадывать карту Ведущего могут только остальные
+	var normal_voters_count = players.size() - 1 
 	var correct_votes_count = 0
 
-	# 1. Считаем, сколько игроков отгадало карту Ведущего
+	# 1. Считаем, сколько ОППOНЕНТОВ отгадало карту Ведущего
 	for voter_id in votes:
-		if votes[voter_id] == leader_selected_card:
+		if voter_id != leader_id and votes[voter_id] == leader_selected_card:
 			correct_votes_count += 1
 
 	# 2. Очки Ведущему и угадавшим
-	if correct_votes_count == 0 or correct_votes_count == total_voters:
+	if correct_votes_count == 0 or correct_votes_count == normal_voters_count:
 		# Все угадали или никто не угадал: Ведущий получает 0, остальные получают по 2 очка
 		for p in players:
 			if p["id"] != leader_id:
@@ -109,16 +105,17 @@ func calculate_round_scores() -> void:
 		# Часть угадала: Ведущий получает 3 очка, угадавшие получают по 3 очка
 		last_round_score_changes[leader_id] += 3
 		for voter_id in votes:
-			if votes[voter_id] == leader_selected_card:
+			if voter_id != leader_id and votes[voter_id] == leader_selected_card:
 				last_round_score_changes[voter_id] += 3
 
 	# 3. Бонус за «обман» (1 очко за каждый голос за чужую карту)
 	for voter_id in votes:
 		var voted_card = votes[voter_id]
-		# Если это не карта ведущего
+		# Если голос отдан не за карту Ведущего
 		if voted_card != leader_selected_card:
 			var card_owner_id = get_card_owner_id(voted_card)
-			if card_owner_id != -1 and card_owner_id != leader_id:
+			# Игрок (или даже Ведущий) принес очко владельцу карты, за которую проголосовал
+			if card_owner_id != -1 and card_owner_id != voter_id:
 				last_round_score_changes[card_owner_id] += 1
 
 	# 4. Применяем изменения к общему счёту
