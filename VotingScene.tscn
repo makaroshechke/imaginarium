@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bd3346v356dej"]
+
+[ext_resource type="Script" uid="uid://8x7w7wlaoa0l" path="res://scripts/VotingScene.gd" id="1_hiwig"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0toxx"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_hiwig"]
+font_size = 48
+
+[node name="Control" type="Control" unique_id=1861910533]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hiwig")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1037950429]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="VoterNameText" type="Label" parent="VBoxContainer" unique_id=979557114]
+layout_mode = 2
+text = "Очередь голосовать: [Имя игрока]"
+label_settings = SubResource("LabelSettings_0toxx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AssociationText" type="Label" parent="VBoxContainer" unique_id=132145909]
+layout_mode = 2
+text = "Ассоциация: [Текст]"
+label_settings = SubResource("LabelSettings_hiwig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=193473911]
+custom_minimum_size = Vector2(925, 1355)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1392691763]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=420987119]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Проголосовать"

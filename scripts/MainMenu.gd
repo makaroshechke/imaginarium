@@ -1,0 +1,31 @@
+extends Control
+
+# Указываем точные пути к вашим узлам из дерева сцены
+@onready var btn_3: Button = $VBoxContainer/HBoxContainer/Button_3P
+@onready var btn_4: Button = $VBoxContainer/HBoxContainer/Button_4P
+@onready var btn_5: Button = $VBoxContainer/HBoxContainer/Button_5P
+@onready var full_game_checkbox: CheckBox = $VBoxContainer/CheckBox
+@onready var start_button: Button = $VBoxContainer/Button_Start
+
+var selected_player_count: int = 0
+
+func _ready() -> void:
+	start_button.disabled = true
+	
+	btn_3.pressed.connect(func(): _select_player_count(3))
+	btn_4.pressed.connect(func(): _select_player_count(4))
+	btn_5.pressed.connect(func(): _select_player_count(5))
+	
+	start_button.pressed.connect(_on_start_pressed)
+
+func _select_player_count(count: int) -> void:
+	selected_player_count = count
+	start_button.disabled = false
+	
+	btn_3.modulate = Color(1, 1, 1, 0.5) if count != 3 else Color(1, 1, 1, 1)
+	btn_4.modulate = Color(1, 1, 1, 0.5) if count != 4 else Color(1, 1, 1, 1)
+	btn_5.modulate = Color(1, 1, 1, 0.5) if count != 5 else Color(1, 1, 1, 1)
+
+func _on_start_pressed() -> void:
+	GameManager.start_new_game(selected_player_count, full_game_checkbox.button_pressed)
+	get_tree().change_scene_to_file("res://PlayerSetup.tscn")

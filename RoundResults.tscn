@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://db56yd8xsgvb8"]
+
+[ext_resource type="Script" uid="uid://kctehokr1rhi" path="res://scripts/RoundResults.gd" id="1_hvl8w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_grsw1"]
+font_size = 64
+
+[node name="Control" type="Control" unique_id=1473815768]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hvl8w")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=850243141]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1729238484]
+layout_mode = 2
+text = "Результаты раунда"
+label_settings = SubResource("LabelSettings_grsw1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=845939232]
+custom_minimum_size = Vector2(925, 1355)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1671278428]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Следующий раунд!"
