@@ -11,6 +11,7 @@ var card_deck: Array = [] # Оставшиеся карты в колоде (о�
 # Управление ходом
 var current_leader_index: int = 0
 var current_player_index: int = 0
+var rounds_played: int = 0 # Счетчик сыгранных раундов
 
 # Состояние текущего раунда
 var current_association: String = ""
@@ -32,13 +33,14 @@ func start_new_game(players_count: int, full_game_mode: bool) -> void:
 	
 	current_leader_index = 0
 	current_player_index = 0
+	rounds_played = 0
 	
 	players.clear()
 	played_cards.clear()
 	votes.clear()
 	last_round_score_changes.clear()
 	
-	# 1. Генерация и перемешивание колоды
+	# 1. Генерация и перемешивание колоды (36 карт)
 	card_deck.clear()
 	for i in range(1, 37):
 		card_deck.append(i)
@@ -72,11 +74,8 @@ func get_card_owner_id(card_id: int) -> int:
 
 
 func prepare_for_voting() -> void:
-	# Перемешиваем выложенные карты
 	played_cards.shuffle()
 	votes.clear()
-	
-	# Теперь ВСЕ начинают голосование с первого игрока (индекс 0)
 	current_player_index = 0
 
 
@@ -86,41 +85,39 @@ func calculate_round_scores() -> void:
 		last_round_score_changes[p["id"]] = 0
 
 	var leader_id = players[current_leader_index]["id"]
-	# Голосуют ВСЕ игроки, включая Ведущего, но отгадывать карту Ведущего могут только остальные
 	var normal_voters_count = players.size() - 1 
 	var correct_votes_count = 0
 
-	# 1. Считаем, сколько ОППOНЕНТОВ отгадало карту Ведущего
+	# 1. Считаем, сколько ОППОНЕНТОВ отгадало карту Ведущего
 	for voter_id in votes:
 		if voter_id != leader_id and votes[voter_id] == leader_selected_card:
 			correct_votes_count += 1
 
 	# 2. Очки Ведущему и угадавшим
 	if correct_votes_count == 0 or correct_votes_count == normal_voters_count:
-		# Все угадали или никто не угадал: Ведущий получает 0, остальные получают по 2 очка
 		for p in players:
 			if p["id"] != leader_id:
 				last_round_score_changes[p["id"]] += 2
 	else:
-		# Часть угадала: Ведущий получает 3 очка, угадавшие получают по 3 очка
 		last_round_score_changes[leader_id] += 3
 		for voter_id in votes:
 			if voter_id != leader_id and votes[voter_id] == leader_selected_card:
 				last_round_score_changes[voter_id] += 3
 
-	# 3. Бонус за «обман» (1 очко за каждый голос за чужую карту)
+	# 3. Бонус за «обман»
 	for voter_id in votes:
 		var voted_card = votes[voter_id]
-		# Если голос отдан не за карту Ведущего
 		if voted_card != leader_selected_card:
 			var card_owner_id = get_card_owner_id(voted_card)
-			# Игрок (или даже Ведущий) принес очко владельцу карты, за которую проголосовал
 			if card_owner_id != -1 and card_owner_id != voter_id:
 				last_round_score_changes[card_owner_id] += 1
 
 	# 4. Применяем изменения к общему счёту
 	for p in players:
 		p["score"] += last_round_score_changes[p["id"]]
+		
+	# Увеличиваем счетчик сыгранных раундов
+	rounds_played += 1
 
 
 func prepare_next_round() -> void:
@@ -129,7 +126,7 @@ func prepare_next_round() -> void:
 	current_association = ""
 	leader_selected_card = -1
 	
-	# Добор карт
+	# Добор карт (если колода не пуста)
 	deal_cards_to_all(1)
 	
 	# Переход роли Ведущего
@@ -142,3 +139,18 @@ func get_card_texture_path(card_id: int) -> String:
 	if ResourceLoader.exists(path):
 		return path
 	return "res://icon.svg"
+
+func is_game_over() -> bool:
+	if not is_full_game:
+		# В неполной игре играем столько раундов, сколько игроков
+		return rounds_played >= players.size()
+	else:
+		# В полной игре играем до тех пор, пока у игроков на руках есть карты для хода.
+		# Если в колоде 0 карт и у Ведущего (или у игроков) в руке меньше 2 карт — 
+		# следующий раунд сыграть невозможно, игра окончена!
+		if card_deck.size() == 0:
+			var leader_cards_count = players[current_leader_index]["cards"].size()
+			if leader_cards_count < 2:
+				return true
+				
+		return false

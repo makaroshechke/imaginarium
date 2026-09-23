@@ -41,27 +41,26 @@ func _on_card_selected(id: int, card_node: Control) -> void:
 func _on_confirm_pressed() -> void:
 	var current_player = GameManager.players[GameManager.current_player_index]
 	
-	# Сохраняем карту игрока и удаляем из руки
+	# Сохраняем выложенную карту и удаляем из руки игрока
 	GameManager.played_cards.append({
 		"player_id": current_player["id"],
 		"card_id": selected_card_id
 	})
 	current_player["cards"].erase(selected_card_id)
 	
-	# Переходим к следующему игроку
+	# Следующий игрок по кругу
 	var next_player_index = (GameManager.current_player_index + 1) % GameManager.players.size()
 	
-	# Если круг сброса карт завершился и вернулся к Ведущему:
+	# Если круг сброса вернулся к Ведущему — значит, ВСЕ игроки выложили карты!
 	if next_player_index == GameManager.current_leader_index:
-		# 1. Перемешиваем карты на столе
+		# Перемешиваем карты на столе
 		GameManager.played_cards.shuffle()
 		
-		# 2. Сбрасываем индекс на Ведущего (Игрок 1 / индекс 0) для НАЧАЛА ГОЛОСОВАНИЯ
+		# Первым в этом раунде голосует Ведущий (его индекс = current_leader_index)
 		GameManager.current_player_index = GameManager.current_leader_index
 		
-		# 3. Переходим НАПРЯМУЮ в сцену голосования
+		# Переходим к голосованию
 		get_tree().change_scene_to_file("res://VotingScene.tscn")
 	else:
-		# Если выложили ещё не все — передаем устройство следующему игроку для выбора карты из руки
 		GameManager.current_player_index = next_player_index
 		get_tree().change_scene_to_file("res://PlayerTurnStart.tscn")
