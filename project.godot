@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*uid://cohb4daisms80"
+SaveManager="*uid://b2700n6rui8rg"
 
 [display]
 
