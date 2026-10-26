@@ -1,3 +1,4 @@
+
 extends Node
 
 const SAVE_PATH := "user://savegame.json"
@@ -58,56 +59,48 @@ func load_game() -> bool:
 		push_error("Файл сохранения повреждён")
 		return false
 
-	GameManager.total_players_count = int(data.get(
-		"total_players_count",
-		3
-	))
-
-	GameManager.is_full_game = bool(data.get(
-		"is_full_game",
-		true
-	))
-
-	GameManager.players = data.get(
-		"players",
-		[]
+	GameManager.total_players_count = int(
+		data.get("total_players_count", 3)
 	)
 
-	GameManager.card_deck = data.get(
-		"card_deck",
-		[]
+	GameManager.is_full_game = bool(
+		data.get("is_full_game", true)
 	)
 
-	GameManager.current_leader_index = int(data.get(
-		"current_leader_index",
-		0
-	))
-
-	GameManager.current_player_index = int(data.get(
-		"current_player_index",
-		0
-	))
-
-	GameManager.rounds_played = int(data.get(
-		"rounds_played",
-		0
-	))
-
-	GameManager.current_association = str(data.get(
-		"current_association",
-		""
-	))
-
-	GameManager.leader_selected_card = int(data.get(
-		"leader_selected_card",
-		-1
-	))
-
-	GameManager.played_cards = data.get(
-		"played_cards",
-		[]
+	# Восстанавливаем целочисленные значения внутри массивов
+	GameManager.players = _restore_integer_values(
+		data.get("players", [])
 	)
 
+	GameManager.card_deck = _restore_integer_values(
+		data.get("card_deck", [])
+	)
+
+	GameManager.current_leader_index = int(
+		data.get("current_leader_index", 0)
+	)
+
+	GameManager.current_player_index = int(
+		data.get("current_player_index", 0)
+	)
+
+	GameManager.rounds_played = int(
+		data.get("rounds_played", 0)
+	)
+
+	GameManager.current_association = str(
+		data.get("current_association", "")
+	)
+
+	GameManager.leader_selected_card = int(
+		data.get("leader_selected_card", -1)
+	)
+
+	GameManager.played_cards = _restore_integer_values(
+		data.get("played_cards", [])
+	)
+
+	# Восстанавливаем числовые ключи и значения словарей
 	GameManager.votes = _restore_int_keys(
 		data.get("votes", {})
 	)
@@ -134,10 +127,41 @@ func delete_save() -> bool:
 	return result == OK
 
 
+# Рекурсивно восстанавливаем целые числа после JSON
+func _restore_integer_values(value: Variant) -> Variant:
+	if value is float:
+		if value == floor(value):
+			return int(value)
+		return value
+
+	if value is Array:
+		var restored_array: Array = []
+
+		for item in value:
+			restored_array.append(
+				_restore_integer_values(item)
+			)
+
+		return restored_array
+
+	if value is Dictionary:
+		var restored_dict: Dictionary = {}
+
+		for key in value.keys():
+			restored_dict[key] = _restore_integer_values(
+				value[key]
+			)
+
+		return restored_dict
+
+	return value
+
+
+# Восстанавливаем целочисленные ключи и значения
 func _restore_int_keys(dictionary: Dictionary) -> Dictionary:
-	var result := {}
+	var result: Dictionary = {}
 
 	for key in dictionary:
-		result[int(key)] = dictionary[key]
+		result[int(key)] = int(dictionary[key])
 
 	return result
