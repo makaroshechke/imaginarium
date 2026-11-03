@@ -26,8 +26,13 @@ var votes: Dictionary = {}
 # Результаты последнего раунда для отображения
 var last_round_score_changes: Dictionary = {} # { player_id: added_points }
 
+var scores_calculated_for_current_round: bool = false
 
 func start_new_game(players_count: int, full_game_mode: bool) -> void:
+	if players_count < 3 or players_count > 5:
+		push_error("Количество игроков должно быть от 3 до 5.")
+		return false
+		
 	total_players_count = players_count
 	is_full_game = full_game_mode
 	
@@ -80,6 +85,16 @@ func prepare_for_voting() -> void:
 
 
 func calculate_round_scores() -> void:
+	if scores_calculated_for_current_round:
+		push_warning("Очки этого раунда уже подсчитаны.")
+		return
+
+	if players.is_empty():
+		push_error("Нельзя считать очки без игроков.")
+		return
+
+	scores_calculated_for_current_round = true
+
 	last_round_score_changes.clear()
 	for p in players:
 		last_round_score_changes[p["id"]] = 0
@@ -133,6 +148,7 @@ func prepare_next_round() -> void:
 	current_leader_index = (current_leader_index + 1) % players.size()
 	current_player_index = current_leader_index
 
+	scores_calculated_for_current_round = false
 
 func get_card_texture_path(card_id: int) -> String:
 	var path = "res://cards/" + str(card_id) + ".png"
