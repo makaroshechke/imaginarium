@@ -28,7 +28,7 @@ var last_round_score_changes: Dictionary = {} # { player_id: added_points }
 
 var scores_calculated_for_current_round: bool = false
 
-func start_new_game(players_count: int, full_game_mode: bool) -> void:
+func start_new_game(players_count: int, full_game_mode: bool) -> bool:
 	if players_count < 3 or players_count > 5:
 		push_error("Количество игроков должно быть от 3 до 5.")
 		return false
@@ -62,6 +62,7 @@ func start_new_game(players_count: int, full_game_mode: bool) -> void:
 	
 	# 3. Начальная раздача по 6 карт
 	deal_cards_to_all(6)
+	return true
 
 
 func deal_cards_to_all(cards_per_player: int = 1) -> void:
