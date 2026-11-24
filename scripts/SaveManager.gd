@@ -133,12 +133,12 @@ func load_game(path: String = SAVE_PATH) -> bool:
 	return true
 
 
+
 func has_save(path: String = SAVE_PATH) -> bool:
+	print("has_save вызвана")
+	print("Файл существует: ", FileAccess.file_exists(path))
 	if not FileAccess.file_exists(path):
 		return false
-
-	if path == TEST_SAVE_PATH:
-		return true
 
 	var file := FileAccess.open(path, FileAccess.READ)
 
@@ -151,13 +151,45 @@ func has_save(path: String = SAVE_PATH) -> bool:
 	if not data is Dictionary:
 		return false
 
+	# Проверяем версию сохранения
 	if int(data.get("save_version", 0)) < 2:
 		return false
 
+	# Проверяем сохранённую сцену
 	var scene: String = str(data.get("resume_scene", ""))
 
-	return scene == SCENE_ROUND_START or scene == SCENE_RESULTS
+	if scene != SCENE_ROUND_START and scene != SCENE_RESULTS:
+		return false
 
+	# Проверяем наличие данных игроков
+	if not data.has("players"):
+		return false
+
+	if not data["players"] is Array:
+		return false
+
+	# Проверяем количество игроков
+	var count: int = int(data.get("total_players_count", 0))
+
+	if count < 3 or count > 5:
+		return false
+
+	if data["players"].size() != count:
+		return false
+
+	# Проверяем наличие колоды
+	if not data.has("card_deck"):
+		return false
+
+	if not data["card_deck"] is Array:
+		return false
+	print("Проверка сохранения:")
+	print("Версия: ", data.get("save_version"))
+	print("Сцена: ", data.get("resume_scene"))
+	print("Количество игроков: ", data.get("total_players_count"))
+	print("Размер массива игроков: ", data["players"].size())
+	print("Размер колоды: ", data["card_deck"].size())
+	return true
 
 func delete_save(path: String = SAVE_PATH) -> bool:
 	if not FileAccess.file_exists(path):
