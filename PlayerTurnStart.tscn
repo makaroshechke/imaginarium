@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://c1xngdu6yc8y6"]
 
 [ext_resource type="Script" uid="uid://djtdpavhpg526" path="res://scripts/PlayerTurnStart.gd" id="1_cy7yh"]
+[ext_resource type="Texture2D" uid="uid://cx4mmhu7610p0" path="res://images/back1.png" id="2_266l3"]
+[ext_resource type="Texture2D" uid="uid://nb2jdt8vxlqy" path="res://images/smth3.png" id="3_fub40"]
+[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="4_l6063"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_falkw"]
 font_size = 64
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5xnu2"]
+texture = ExtResource("4_l6063")
 
 [node name="Control" type="Control" unique_id=214189617]
 layout_mode = 3
@@ -13,6 +19,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cy7yh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=339260142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_266l3")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1025953862]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -567.0
+offset_top = -559.0
+offset_right = 559.0
+offset_bottom = 559.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fub40")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1631442800]
 layout_mode = 1
@@ -30,7 +60,8 @@ grow_vertical = 2
 
 [node name="CurrentPlayerText" type="Label" parent="VBoxContainer" unique_id=2107052471]
 layout_mode = 2
-text = "Передайте телефон игроку [Имя]
+text = "Передайте телефон игроку 
+[Имя]
 Вы выбираете карту"
 label_settings = SubResource("LabelSettings_falkw")
 horizontal_alignment = 1
@@ -39,7 +70,14 @@ vertical_alignment = 1
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1597812531]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1772404037]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1587140534]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1772404037]
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxTexture_5xnu2")
 text = "Вперед!"

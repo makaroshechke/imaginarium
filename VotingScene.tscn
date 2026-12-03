@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://bd3346v356dej"]
 
 [ext_resource type="Script" uid="uid://8x7w7wlaoa0l" path="res://scripts/VotingScene.gd" id="1_hiwig"]
+[ext_resource type="Texture2D" uid="uid://bwvsuq1jufv6e" path="res://images/back4.png" id="2_s3atc"]
+[ext_resource type="Texture2D" uid="uid://bv5eefdcsc58x" path="res://images/smth.png" id="3_bj8qc"]
+[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="4_rikah"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0toxx"]
 font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_hiwig"]
 font_size = 48
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yovgh"]
+texture = ExtResource("4_rikah")
 
 [node name="Control" type="Control" unique_id=1861910533]
 layout_mode = 3
@@ -17,15 +23,39 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hiwig")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1960682779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_s3atc")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1713265978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_bj8qc")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1037950429]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 50.0
+anchor_bottom = 0.5
+offset_left = -462.5
+offset_top = -779.5
+offset_right = 462.5
+offset_bottom = 779.5
 grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VoterNameText" type="Label" parent="VBoxContainer" unique_id=979557114]
 layout_mode = 2
@@ -49,6 +79,8 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=420987119]
+custom_minimum_size = Vector2(0, 146)
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxTexture_yovgh")
 text = "Проголосовать"

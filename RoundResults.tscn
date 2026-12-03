@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://db56yd8xsgvb8"]
 
 [ext_resource type="Script" uid="uid://kctehokr1rhi" path="res://scripts/RoundResults.gd" id="1_hvl8w"]
+[ext_resource type="Texture2D" uid="uid://cibguj6e043ql" path="res://images/back3.png" id="2_hmqd8"]
+[ext_resource type="Texture2D" uid="uid://bv5eefdcsc58x" path="res://images/smth.png" id="3_v4bjh"]
+[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="4_frlul"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_grsw1"]
 font_size = 64
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8j3pj"]
+texture = ExtResource("4_frlul")
 
 [node name="Control" type="Control" unique_id=1473815768]
 layout_mode = 3
@@ -13,6 +19,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hvl8w")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1641213684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hmqd8")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1239276650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_v4bjh")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=850243141]
 layout_mode = 1
@@ -38,8 +64,11 @@ vertical_alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=845939232]
 custom_minimum_size = Vector2(925, 1355)
 layout_mode = 2
+theme_override_constants/separation = 45
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=1671278428]
+custom_minimum_size = Vector2(0, 146)
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("StyleBoxTexture_8j3pj")
 text = "Следующий раунд!"

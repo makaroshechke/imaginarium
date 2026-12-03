@@ -1,9 +1,24 @@
 [gd_scene format=3 uid="uid://kcxy5mha4jmy"]
 
 [ext_resource type="Script" uid="uid://34ecjuaer2uw" path="res://scripts/PlayerSetup.gd" id="1_6fg5i"]
+[ext_resource type="Texture2D" uid="uid://bwvsuq1jufv6e" path="res://images/back4.png" id="2_fc01q"]
+[ext_resource type="Texture2D" uid="uid://bv5eefdcsc58x" path="res://images/smth.png" id="3_m18oj"]
+[ext_resource type="Texture2D" uid="uid://dagdeptf0repi" path="res://images/player_name.png" id="4_0vsdp"]
+[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="5_2q7jf"]
+[ext_resource type="Texture2D" uid="uid://b1og25ivr7dfi" path="res://images/but_go_noy.png" id="6_x3pe2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_m35cj"]
 font_size = 64
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fjfp3"]
+content_margin_left = 25.0
+texture = ExtResource("4_0vsdp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eplac"]
+texture = ExtResource("5_2q7jf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vdt0j"]
+texture = ExtResource("6_x3pe2")
 
 [node name="Control" type="Control" unique_id=1932704344]
 layout_mode = 3
@@ -14,16 +29,39 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6fg5i")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=958516762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fc01q")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2097367533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_right = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_m18oj")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=837558094]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
+anchor_bottom = 0.5
 offset_left = -469.5
-offset_top = 246.0
+offset_top = -306.0
 offset_right = 469.5
-offset_bottom = 495.0
+offset_bottom = 306.0
 grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=804330109]
 layout_mode = 2
@@ -33,20 +71,38 @@ label_settings = SubResource("LabelSettings_m35cj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer" unique_id=70071333]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1559406688]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer" unique_id=1680059017]
 layout_mode = 2
+alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/HBoxContainer" unique_id=648679463]
 layout_mode = 2
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1184315431]
+custom_minimum_size = Vector2(800, 145)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13333334, 0.1254902, 0.22745098, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxTexture_fjfp3")
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1605651790]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=183036949]
+custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxTexture_eplac")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_vdt0j")
 disabled = true
 text = "Начать раунд"

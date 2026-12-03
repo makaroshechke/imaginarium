@@ -2,6 +2,7 @@ extends Control
 
 @onready var players_container: VBoxContainer = $VBoxContainer/VBoxContainer
 @onready var start_round_button: Button = $VBoxContainer/Button
+@onready var row_template: HBoxContainer = $VBoxContainer/VBoxContainer/HBoxContainer
 
 func _ready() -> void:
 	start_round_button.disabled = true # Изначально заблокирована
@@ -9,23 +10,27 @@ func _ready() -> void:
 	generate_player_fields()
 
 func generate_player_fields() -> void:
-	# Очищаем старые поля
+	# Прячем сам шаблон, чтобы он не отображался как лишнее поле
+	row_template.visible = false
+	
+	# Удаляем все старые копии, но НЕ трогаем сам шаблон
 	for child in players_container.get_children():
-		child.queue_free()
+		if child != row_template:
+			child.queue_free()
 		
-	# Динамически создаем поля ввода для каждого игрока
+	# Клонируем ваш красивый шаблон для каждого игрока
 	for i in range(GameManager.total_players_count):
-		var hbox = HBoxContainer.new()
+		var hbox = row_template.duplicate() as HBoxContainer
+		hbox.visible = true
 		
-		var line_edit = LineEdit.new()
+		# Находим LineEdit внутри копии (учитывая, что рядом лежит TextureRect)
+		var line_edit = hbox.get_node("LineEdit") as LineEdit
 		line_edit.placeholder_text = "Имя игрока " + str(i + 1)
-		line_edit.custom_minimum_size = Vector2(300, 50)
 		line_edit.name = "PlayerInput_" + str(i)
 		
-		# Подключаем сигнал изменения текста к валидации полей
+		# Подключаем сигнал изменения текста
 		line_edit.text_changed.connect(_check_all_names_entered)
 		
-		hbox.add_child(line_edit)
 		players_container.add_child(hbox)
 
 func _check_all_names_entered(_new_text: String = "") -> void:
@@ -47,9 +52,17 @@ func _check_all_names_entered(_new_text: String = "") -> void:
 func _on_start_round_pressed() -> void:
 	var names: Array[String] = []
 
-	for i in range(players_container.get_child_count()):
-		var hbox := players_container.get_child(i) as HBoxContainer
-		var input := hbox.get_node_or_null("PlayerInput_" + str(i)) as LineEdit
+	for hbox in players_container.get_children():
+		# Пропускаем скрытый шаблон
+		if not hbox.visible:
+			continue
+			
+		# Находим LineEdit внутри видимой строки (независимо от его имени)
+		var input: LineEdit = null
+		for child in hbox.get_children():
+			if child is LineEdit:
+				input = child
+				break
 
 		if input == null:
 			push_error("Не найдено поле имени игрока.")
