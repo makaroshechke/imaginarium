@@ -3,13 +3,25 @@
 [ext_resource type="Script" uid="uid://kctehokr1rhi" path="res://scripts/RoundResults.gd" id="1_hvl8w"]
 [ext_resource type="Texture2D" uid="uid://cibguj6e043ql" path="res://images/back3.png" id="2_hmqd8"]
 [ext_resource type="Texture2D" uid="uid://bv5eefdcsc58x" path="res://images/smth.png" id="3_v4bjh"]
-[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="4_frlul"]
+[ext_resource type="Texture2D" uid="uid://b8hurkvebvprg" path="res://images/but_go6.png" id="4_hmqd8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_grsw1"]
 font_size = 64
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8j3pj"]
-texture = ExtResource("4_frlul")
+texture = ExtResource("4_hmqd8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3atc"]
+texture = ExtResource("4_hmqd8")
+modulate_color = Color(0.6799758, 0.5657284, 0.785777, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bj8qc"]
+texture = ExtResource("4_hmqd8")
+modulate_color = Color(0.86504203, 0.7611122, 0.9452769, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rikah"]
+texture = ExtResource("4_hmqd8")
+modulate_color = Color(1, 1, 1, 0.75000006)
 
 [node name="Control" type="Control" unique_id=1473815768]
 layout_mode = 3
@@ -69,6 +81,9 @@ theme_override_constants/separation = 45
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=1671278428]
 custom_minimum_size = Vector2(0, 146)
 layout_mode = 2
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_8j3pj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_s3atc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bj8qc")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rikah")
 text = "Следующий раунд!"

@@ -1,4 +1,3 @@
-
 extends Control
 
 const CARD_SCENE = preload("res://Card.tscn")
@@ -11,7 +10,8 @@ const CARD_SCENE = preload("res://Card.tscn")
 var selected_card_id: int = -1
 
 var pass_overlay: ColorRect
-var pass_label: Label
+var pass_name_label: Label
+var pass_hint_label: Label
 
 
 func _ready() -> void:
@@ -28,35 +28,106 @@ func _ready() -> void:
 	_show_pass_screen()
 
 
+func _make_rounded_style(
+	fill: Color,
+	border: Color,
+	border_width: int = 3,
+	radius: int = 32
+) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = fill
+	s.border_color = border
+	s.set_border_width_all(border_width)
+	s.set_corner_radius_all(radius)
+	s.content_margin_left = 24
+	s.content_margin_right = 24
+	s.content_margin_top = 24
+	s.content_margin_bottom = 24
+	return s
+
+
 # Создаём экран передачи телефона
 func _create_pass_screen() -> void:
 	pass_overlay = ColorRect.new()
-	pass_overlay.color = Color(0.08, 0.09, 0.13, 1.0)
-
+	pass_overlay.color = Color(0.08, 0.07, 0.20, 1.0)
+	pass_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(pass_overlay)
-	pass_overlay.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	pass_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var center = CenterContainer.new()
 	pass_overlay.add_child(center)
-	center.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var panel = PanelContainer.new()
+	panel.add_theme_stylebox_override(
+		"panel",
+		_make_rounded_style(
+			Color(0.16, 0.14, 0.34, 1.0),     # deep purple fill
+			Color("#bf94e4"),                  # lavender border
+			3,
+			36
+		)
 	)
+	panel.custom_minimum_size = Vector2(760, 0)
+	center.add_child(panel)
 
 	var column = VBoxContainer.new()
-	column.add_theme_constant_override("separation", 40)
-	center.add_child(column)
+	column.add_theme_constant_override("separation", 30)
+	panel.add_child(column)
 
-	pass_label = Label.new()
-	pass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pass_label.add_theme_font_size_override("font_size", 48)
-	column.add_child(pass_label)
+	# Small caption
+	var caption = Label.new()
+	caption.text = "Передайте телефон игроку"
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_font_size_override("font_size", 58)
+	caption.add_theme_color_override("font_color", Color(0.78, 0.74, 0.95, 0.9))
+	column.add_child(caption)
 
+	# Big player name
+	pass_name_label = Label.new()
+	pass_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pass_name_label.add_theme_font_size_override("font_size", 54)
+	pass_name_label.add_theme_color_override("font_color", Color("#fff8e8"))
+	column.add_child(pass_name_label)
+
+	# Subtle hint
+	pass_hint_label = Label.new()
+	pass_hint_label.text = "Ваша очередь голосовать"
+	pass_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pass_hint_label.add_theme_font_size_override("font_size", 50)
+	pass_hint_label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.95, 0.85))
+	column.add_child(pass_hint_label)
+
+	var spacer = Control.new()
+	spacer.custom_minimum_size = Vector2(0, 12)
+	column.add_child(spacer)
+
+	# Styled button matching the rest of the UI
 	var ready_button = Button.new()
 	ready_button.text = "Начать голосование"
-	ready_button.add_theme_font_size_override("font_size", 36)
-	ready_button.custom_minimum_size = Vector2(500, 100)
+	ready_button.custom_minimum_size = Vector2(0, 96)
+	ready_button.add_theme_font_size_override("font_size", 54)
+
+	var btn_normal := _make_rounded_style(
+		Color(0.18, 0.14, 0.40, 1.0),
+		Color("#bf94e4"),          # light lavender at rest
+		3, 48
+	)
+	var btn_hover := _make_rounded_style(
+		Color(0.16, 0.13, 0.36, 1.0),
+		Color("#6874ca"),          # darker periwinkle on hover
+		3, 48
+	)
+	var btn_pressed := _make_rounded_style(
+		Color(0.12, 0.09, 0.28, 1.0),
+		Color("#4d57a6"),          # deeper still on press
+		3, 48
+	)
+	ready_button.add_theme_stylebox_override("normal", btn_normal)
+	ready_button.add_theme_stylebox_override("hover", btn_hover)
+	ready_button.add_theme_stylebox_override("pressed", btn_pressed)
+	ready_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
 	ready_button.pressed.connect(_on_ready_to_vote)
 	column.add_child(ready_button)
 
@@ -67,12 +138,7 @@ func _show_pass_screen() -> void:
 		GameManager.current_player_index
 	]
 
-	pass_label.text = (
-		"Передайте телефон игроку\n" +
-		str(current_player["name"]) +
-		"\n\nВаша очередь голосовать"
-	)
-
+	pass_name_label.text = str(current_player["name"])
 	pass_overlay.show()
 
 

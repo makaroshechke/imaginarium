@@ -3,16 +3,28 @@
 [ext_resource type="Script" uid="uid://8x7w7wlaoa0l" path="res://scripts/VotingScene.gd" id="1_hiwig"]
 [ext_resource type="Texture2D" uid="uid://bwvsuq1jufv6e" path="res://images/back4.png" id="2_s3atc"]
 [ext_resource type="Texture2D" uid="uid://bv5eefdcsc58x" path="res://images/smth.png" id="3_bj8qc"]
-[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="4_rikah"]
+[ext_resource type="Texture2D" uid="uid://dfi1qwwms7nca" path="res://images/but_go5.png" id="4_s3atc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0toxx"]
-font_size = 48
+font_size = 58
 
 [sub_resource type="LabelSettings" id="LabelSettings_hiwig"]
-font_size = 48
+font_size = 58
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yovgh"]
-texture = ExtResource("4_rikah")
+texture = ExtResource("4_s3atc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0n1m1"]
+texture = ExtResource("4_s3atc")
+modulate_color = Color(0, 0.3491902, 0.7373294, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7l770"]
+texture = ExtResource("4_s3atc")
+modulate_color = Color(0.50638646, 0.50638646, 0.50638646, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_teg5w"]
+texture = ExtResource("4_s3atc")
+modulate_color = Color(1, 1, 1, 0.75000006)
 
 [node name="Control" type="Control" unique_id=1861910533]
 layout_mode = 3
@@ -50,10 +62,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -462.5
-offset_top = -779.5
-offset_right = 462.5
-offset_bottom = 779.5
+offset_left = -507.0
+offset_top = -867.0
+offset_right = 507.0
+offset_bottom = 867.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -71,6 +83,11 @@ label_settings = SubResource("LabelSettings_hiwig")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1270586077]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=193473911]
 custom_minimum_size = Vector2(925, 1355)
 layout_mode = 2
@@ -78,9 +95,17 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1392691763]
 layout_mode = 2
 
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1151577027]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=420987119]
 custom_minimum_size = Vector2(0, 146)
 layout_mode = 2
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 54
 theme_override_styles/normal = SubResource("StyleBoxTexture_yovgh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0n1m1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_7l770")
+theme_override_styles/focus = SubResource("StyleBoxTexture_teg5w")
 text = "Проголосовать"

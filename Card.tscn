@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dihv8cum6q444" path="res://scripts/Card.gd" id="1_dd2wi"]
 [ext_resource type="Texture2D" uid="uid://dp7vhqyawfto7" path="res://cards/1.png" id="2_hael8"]
 
-[node name="Card" type="TextureButton" unique_id=1401887069]
+[node name="Card" type="TextureButton" unique_id=1017850669]
 custom_minimum_size = Vector2(944, 1307)
 anchors_preset = 8
 anchor_left = 0.5
@@ -19,7 +19,7 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_dd2wi")
 
-[node name="CardImage" type="TextureRect" parent="." unique_id=2057022609]
+[node name="CardImage" type="TextureRect" parent="." unique_id=973557846]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,12 +29,12 @@ grow_vertical = 2
 texture = ExtResource("2_hael8")
 stretch_mode = 5
 
-[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=580460852]
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1528249581]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -0.5999756
+offset_bottom = -0.599976
 grow_horizontal = 2
 grow_vertical = 2
 border_width = 5.0

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://evogo74dxf0f" path="res://scripts/LeaderTurnStart.gd" id="1_553dr"]
 [ext_resource type="Texture2D" uid="uid://srtqw48dt7vk" path="res://images/back2.png" id="2_18x1q"]
 [ext_resource type="Texture2D" uid="uid://b8emg5rekd8mu" path="res://images/smth2.png" id="3_b6nbp"]
-[ext_resource type="Texture2D" uid="uid://mut0644bmx74" path="res://images/but_go_2.png" id="4_ogywr"]
+[ext_resource type="Texture2D" uid="uid://cskh0387pgq5i" path="res://images/but_go_2.2.png" id="4_ogywr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_txagn"]
 font_size = 64
@@ -11,7 +11,19 @@ font_size = 64
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ikecw"]
 texture = ExtResource("4_ogywr")
 
-[node name="Control" type="Control" unique_id=250243858]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xejbu"]
+texture = ExtResource("4_ogywr")
+modulate_color = Color(0.785777, 0.6342527, 0.4492039, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fimr5"]
+texture = ExtResource("4_ogywr")
+modulate_color = Color(0.95468724, 0.8756056, 0.7735731, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_klkrr"]
+texture = ExtResource("4_ogywr")
+modulate_color = Color(1, 0.9529412, 0.8980392, 0.7490196)
+
+[node name="Control" type="Control" unique_id=672859848]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +32,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_553dr")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1335964894]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=188735208]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_18x1q")
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=576854050]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1500352790]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,7 +56,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_b6nbp")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1855757891]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1797942712]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -58,7 +70,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerNameLabel" type="Label" parent="VBoxContainer" unique_id=487999707]
+[node name="PlayerNameLabel" type="Label" parent="VBoxContainer" unique_id=301323252]
 layout_mode = 2
 text = "[Имя], 
 возьмите устройстово!
@@ -67,17 +79,20 @@ label_settings = SubResource("LabelSettings_txagn")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=943622018]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1260849431]
 layout_mode = 2
 
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1968707992]
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=504633952]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=894438392]
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=71090462]
 custom_minimum_size = Vector2(0, 145)
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_ikecw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xejbu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fimr5")
+theme_override_styles/focus = SubResource("StyleBoxTexture_klkrr")
 text = "Вперед!"

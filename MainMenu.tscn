@@ -3,35 +3,83 @@
 [ext_resource type="Script" uid="uid://ccmc4qt6bvnyt" path="res://scripts/MainMenu.gd" id="1_i26rj"]
 [ext_resource type="Texture2D" uid="uid://cibguj6e043ql" path="res://images/back3.png" id="2_7r1g0"]
 [ext_resource type="Texture2D" uid="uid://bv5eefdcsc58x" path="res://images/smth.png" id="3_cqjrg"]
-[ext_resource type="Texture2D" uid="uid://1rqdj1bs16gg" path="res://images/button_num.png" id="4_e2xy7"]
-[ext_resource type="Texture2D" uid="uid://tpe0cm8f0bmy" path="res://images/chek.png" id="5_fimr5"]
-[ext_resource type="Texture2D" uid="uid://cbmwdv24227co" path="res://images/not_chek.png" id="6_u7cqb"]
-[ext_resource type="Texture2D" uid="uid://dnu50myc463yb" path="res://images/but_go.png" id="7_e2xy7"]
+[ext_resource type="Texture2D" uid="uid://ddofidn6qy06x" path="res://images/button_num2.png" id="4_fimr5"]
+[ext_resource type="Texture2D" uid="uid://d2t4e7slp5xsr" path="res://images/chek2.png" id="5_e2xy7"]
+[ext_resource type="Texture2D" uid="uid://d1lt0klf22x3d" path="res://images/not_chek2.png" id="6_fimr5"]
+[ext_resource type="Texture2D" uid="uid://cymmb0qmh2gf1" path="res://images/but_go2.png" id="7_e2xy7"]
 [ext_resource type="Texture2D" uid="uid://b1og25ivr7dfi" path="res://images/but_go_noy.png" id="8_fimr5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_kjwba"]
 font_size = 124
-font_color = Color(1, 0.96862745, 0.91764706, 1)
+font_color = Color(1, 0.968627, 0.917647, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_i26rj"]
 font_size = 64
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afec1"]
-texture = ExtResource("4_e2xy7")
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_31qfy"]
-texture = ExtResource("4_e2xy7")
+texture = ExtResource("4_fimr5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fimr5"]
+texture = ExtResource("4_fimr5")
+modulate_color = Color(0.57487106, 0.5468543, 0.83228356, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_61cf8"]
+texture = ExtResource("4_fimr5")
+modulate_color = Color(0.7373294, 0.71387357, 0.935741, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rnncn"]
+texture = ExtResource("4_fimr5")
+modulate_color = Color(0.5370987, 0.5179158, 0.66668326, 0.4)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3fnrj"]
+texture = ExtResource("4_fimr5")
+modulate_color = Color(1, 1, 1, 0.75000006)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l1t4j"]
+texture = ExtResource("4_fimr5")
+modulate_color = Color(1, 1, 1, 0.75000006)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ig1gi"]
+texture = ExtResource("4_fimr5")
+modulate_color = Color(1, 1, 1, 0.75000006)
 
 [sub_resource type="LabelSettings" id="LabelSettings_eiy7p"]
-font_size = 64
+font_size = 60
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u7cqb"]
 texture = ExtResource("7_e2xy7")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t8cnk"]
+texture = ExtResource("7_e2xy7")
+modulate_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e2bvh"]
+texture = ExtResource("7_e2xy7")
+modulate_color = Color(0.50638646, 0.50638646, 0.50638646, 0.6)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qie43"]
 texture = ExtResource("8_fimr5")
 
-[node name="Control" type="Control" unique_id=1424428150]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xxvoy"]
+texture = ExtResource("7_e2xy7")
+modulate_color = Color(1, 1, 1, 0.75000006)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ckqpr"]
+texture = ExtResource("7_e2xy7")
+modulate_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tkoa0"]
+texture = ExtResource("7_e2xy7")
+modulate_color = Color(0.50638646, 0.50638646, 0.50638646, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tvmpt"]
+texture = ExtResource("8_fimr5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d6scf"]
+texture = ExtResource("7_e2xy7")
+modulate_color = Color(1, 1, 1, 0.75000006)
+
+[node name="Control" type="Control" unique_id=1156505454]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +88,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_i26rj")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1376532489]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=58067279]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +97,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_7r1g0")
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=1263209275]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=472396609]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,7 +108,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_cqjrg")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=544905048]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=398066711]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -74,100 +122,119 @@ offset_bottom = 221.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=911129980]
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1138900180]
 layout_mode = 2
 text = "Имаджинариум"
 label_settings = SubResource("LabelSettings_kjwba")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1130996448]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=74669146]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=839220155]
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1530956310]
 layout_mode = 2
 text = "Выберете количество игроков"
 label_settings = SubResource("LabelSettings_i26rj")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=474388112]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=791800566]
 layout_mode = 2
 theme_override_constants/separation = 45
 alignment = 1
 
-[node name="Button_3P" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1667743568]
+[node name="Button_3P" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=656903805]
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13333334, 0.1254902, 0.22745098, 1)
+theme_override_colors/font_color = Color(0.133333, 0.12549, 0.227451, 1)
 theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxTexture_afec1")
+theme_override_styles/normal = SubResource("StyleBoxTexture_31qfy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fimr5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_61cf8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_rnncn")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3fnrj")
 text = "3"
 
-[node name="Button_4P" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1189915643]
+[node name="Button_4P" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1224280269]
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13333334, 0.1254902, 0.22745098, 1)
+theme_override_colors/font_color = Color(0.133333, 0.12549, 0.227451, 1)
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_31qfy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fimr5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_61cf8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_rnncn")
+theme_override_styles/focus = SubResource("StyleBoxTexture_l1t4j")
 text = "4"
 
-[node name="Button_5P" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=762278016]
+[node name="Button_5P" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=912292794]
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.13333334, 0.1254902, 0.22745098, 1)
+theme_override_colors/font_color = Color(0.133333, 0.12549, 0.227451, 1)
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_31qfy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fimr5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_61cf8")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_rnncn")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ig1gi")
 text = "5"
 
-[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=186000258]
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1117796591]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1332228171]
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1142882442]
 layout_mode = 2
 text = "Режим полной игры"
 label_settings = SubResource("LabelSettings_eiy7p")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer" unique_id=494616353]
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer" unique_id=1556830926]
 layout_mode = 2
 theme_override_constants/h_separation = 20
 theme_override_font_sizes/font_size = 56
-theme_override_icons/checked = ExtResource("5_fimr5")
-theme_override_icons/unchecked = ExtResource("6_u7cqb")
+theme_override_icons/checked = ExtResource("5_e2xy7")
+theme_override_icons/unchecked = ExtResource("6_fimr5")
 text = "Игра до конца карт"
 icon_alignment = 1
 expand_icon = true
 
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=245578479]
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1912359259]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 
-[node name="Button_Start" type="Button" parent="VBoxContainer" unique_id=1627265287]
+[node name="Button_Start" type="Button" parent="VBoxContainer" unique_id=1593598116]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_u7cqb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t8cnk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_e2bvh")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_qie43")
+theme_override_styles/focus = SubResource("StyleBoxTexture_xxvoy")
 disabled = true
 text = "Начать игру!"
 
-[node name="HSeparator4" type="HSeparator" parent="VBoxContainer" unique_id=494277122]
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer" unique_id=648702689]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 
-[node name="Button_Continue" type="Button" parent="VBoxContainer" unique_id=557612522]
+[node name="Button_Continue" type="Button" parent="VBoxContainer" unique_id=1860750888]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_u7cqb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ckqpr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tkoa0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_tvmpt")
+theme_override_styles/focus = SubResource("StyleBoxTexture_d6scf")
 text = "Продолжить игру"
 
-[node name="ConfirmNewGame" type="ConfirmationDialog" parent="." unique_id=1539288547]
+[node name="ConfirmNewGame" type="ConfirmationDialog" parent="." unique_id=747284543]

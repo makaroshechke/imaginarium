@@ -4,24 +4,51 @@
 [ext_resource type="Texture2D" uid="uid://srtqw48dt7vk" path="res://images/back2.png" id="2_nimex"]
 [ext_resource type="Texture2D" uid="uid://mut0644bmx74" path="res://images/but_go_2.png" id="3_xgafj"]
 [ext_resource type="Texture2D" uid="uid://c4qva7xdd11nf" path="res://images/but_go_not_2.png" id="4_0n1m1"]
+[ext_resource type="Texture2D" uid="uid://b4hxac5ie4x25" path="res://images/but_go_2.3.png" id="4_7l770"]
+[ext_resource type="Texture2D" uid="uid://cskh0387pgq5i" path="res://images/but_go_2.2.png" id="5_teg5w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0n1m1"]
+bg_color = Color(0.9058309, 0.47079715, 0.3765157, 0.75000006)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_j0rqg"]
 font_size = 60
 
 [sub_resource type="LabelSettings" id="LabelSettings_q0718"]
-font_size = 64
+font_size = 58
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7l770"]
 content_margin_left = 25.0
 texture = ExtResource("3_xgafj")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ikecw"]
+texture = ExtResource("4_7l770")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_teg5w"]
-texture = ExtResource("3_xgafj")
+texture = ExtResource("5_teg5w")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_elitm"]
+texture = ExtResource("5_teg5w")
+modulate_color = Color(0.785777, 0.6342527, 0.4492039, 0.6)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oyb1q"]
+texture = ExtResource("5_teg5w")
+modulate_color = Color(0.95468724, 0.8756056, 0.7735731, 0.6)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7cpmy"]
 texture = ExtResource("4_0n1m1")
 
-[node name="Control" type="Control" unique_id=2115169933]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3xd5t"]
+texture = ExtResource("5_teg5w")
+modulate_color = Color(1, 0.9529412, 0.8980392, 0.7490196)
+
+[node name="Control" type="Control" unique_id=1200523309]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,7 +57,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q0718")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2105622013]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=876674930]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_nimex")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1032423993]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1899092554]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -53,48 +80,53 @@ offset_bottom = 923.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=606789573]
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1315332270]
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_0n1m1")
 text = "Выберите карту для ассоциаций"
 label_settings = SubResource("LabelSettings_j0rqg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1594634564]
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1434790336]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=811985164]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=2031096694]
 custom_minimum_size = Vector2(925, 1307)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=2141157707]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=662490893]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1890424136]
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=107755018]
 layout_mode = 2
 text = "Введите вашу ассоциацию"
 label_settings = SubResource("LabelSettings_q0718")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AssociationInput" type="LineEdit" parent="VBoxContainer" unique_id=884790237]
+[node name="AssociationInput" type="LineEdit" parent="VBoxContainer" unique_id=320511584]
 custom_minimum_size = Vector2(0, 145)
 layout_mode = 2
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = SubResource("StyleBoxTexture_7l770")
+theme_override_styles/focus = SubResource("StyleBoxTexture_ikecw")
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1997906857]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1067182165]
 modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 
-[node name="ConfirmButton" type="Button" parent="VBoxContainer" unique_id=757705089]
+[node name="ConfirmButton" type="Button" parent="VBoxContainer" unique_id=1383420119]
 custom_minimum_size = Vector2(0, 145)
 layout_mode = 2
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxTexture_teg5w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_elitm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_oyb1q")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_7cpmy")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3xd5t")
 disabled = true
 text = "Загадать эту карту"

@@ -1,11 +1,20 @@
-
 extends Control
+
+const RESULT_FONT_SIZE := 48
 
 @onready var results_container: VBoxContainer = $VBoxContainer/VBoxContainer
 @onready var next_round_button: Button = $VBoxContainer/Button
+@onready var template_label: Label = $VBoxContainer/Label
 
 
 func _ready() -> void:
+	# Children of results_container inherit this theme
+	if template_label.theme:
+		results_container.theme = template_label.theme
+
+	# Let the results area take the free vertical space
+	results_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
 	next_round_button.pressed.connect(_on_next_round_pressed)
 
 	display_round_results()
@@ -17,8 +26,27 @@ func _ready() -> void:
 		push_warning("Не удалось сохранить результаты")
 
 
+func _make_label(text: String) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+	# Match the template's font resource if it has one
+	if template_label.theme == null:
+		l.add_theme_font_override("font", template_label.get_theme_font("font"))
+		l.add_theme_color_override("font_color", template_label.get_theme_color("font_color"))
+
+	# Always force the size explicitly — theme inheritance isn't reliable for
+	# nodes created in code.
+	l.add_theme_font_size_override("font_size", RESULT_FONT_SIZE)
+
+	return l
+
+
 func display_round_results() -> void:
 	for child in results_container.get_children():
+		results_container.remove_child(child)
 		child.queue_free()
 
 	var leader_id = GameManager.players[
@@ -29,15 +57,11 @@ func display_round_results() -> void:
 		GameManager.current_leader_index
 	]["name"]
 
-	var info_label = Label.new()
-
-	info_label.text = (
+	var info_label := _make_label(
 		"Ведущий: " + str(leader_name)
 		+ "\nАссоциация: \""
 		+ GameManager.current_association + "\""
 	)
-
-	info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	results_container.add_child(info_label)
 	results_container.add_child(HSeparator.new())
@@ -49,8 +73,6 @@ func display_round_results() -> void:
 		var added_score = GameManager.last_round_score_changes.get(
 			p_id, 0
 		)
-
-		var player_info = Label.new()
 
 		var result_text = (
 			str(player["name"])
@@ -76,8 +98,7 @@ func display_round_results() -> void:
 			else:
 				result_text += " — [Не угадал]"
 
-		player_info.text = result_text
-		results_container.add_child(player_info)
+		results_container.add_child(_make_label(result_text))
 
 	# Проверяем завершение игры
 	if GameManager.is_game_over():
