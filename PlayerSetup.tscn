@@ -81,7 +81,7 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1947563207]
 layout_mode = 2
-text = "Выберте фишки и напишите
+text = "Выберите фишки и напишите
  свое имя или ник"
 label_settings = SubResource("LabelSettings_m35cj")
 horizontal_alignment = 1
